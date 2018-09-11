@@ -1,3 +1,7 @@
+# Requirements
+https://github.com/micropython/micropython/pull/4097
+https://github.com/micropython/micropython/pull/3871
+
 # Project Tree
 ```
 project/

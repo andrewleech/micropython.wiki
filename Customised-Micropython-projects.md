@@ -7,6 +7,8 @@ project/
         pins.csv
         stm32f7xx_hal_conf.h
     micropython (submodule)
+    libraries/
+        omv (submodule)
     Makefile
 ```
 
@@ -29,6 +31,9 @@ BOARD_DIR := $(abspath $(BOARD)/)
 ifneq ($(wildcard $(BOARD_DIR)/mpconfigboard.mk),)
 include $(BOARD_DIR)/mpconfigboard.mk
 endif
+
+# Path relative to the micropython port folder
+export USER_C_MODULES = ../../../libraries
 
 MAKE_MICROPYTHON = $(MAKE) -C micropython/ports/$(PORT) BUILD=$(BUILD) BOARD=$(BOARD) BOARD_DIR=$(BOARD_DIR)
 
